@@ -1,10 +1,10 @@
 # Sprachpakete für XO Mail
 
-Sprachmodelle für die Übersetzung Deutsch ↔ Englisch im E-Mail-Programm XO Mail. Übersetzt wird vollständig auf dem eigenen Gerät; es werden keine E-Mail-Inhalte übertragen.
+Sprachmodelle für das E-Mail-Programm XO Mail: Übersetzung Deutsch ↔ Englisch (Release `v1.0.0`) und Spracherkennung zum Diktieren (Release `whisper-v1.0.0`). Gerechnet wird vollständig auf dem eigenen Gerät; es werden weder E-Mail-Inhalte noch Tonaufnahmen übertragen.
 
 XO Mail lädt ein Paket auf Wunsch des Nutzers aus dem [Release](https://github.com/WP-Konzept/xo-mail-sprachpakete/releases) dieses Repositorys und übernimmt es nur, wenn die SHA-256-Prüfsumme stimmt.
 
-## Modelle, Urheber und Lizenzen
+## Übersetzung: Modelle, Urheber und Lizenzen
 
 Urheber beider Modelle: **Helsinki-NLP**, Language Technology Research Group, University of Helsinki.
 
@@ -15,7 +15,7 @@ Urheber beider Modelle: **Helsinki-NLP**, Language Technology Research Group, Un
 
 Die Modelle wurden **bearbeitet** (siehe unten). Helsinki-NLP ist an XO Mail nicht beteiligt und hat die Bearbeitung nicht geprüft.
 
-## Umwandlung
+## Übersetzung: Umwandlung
 
 1. Ausgangspunkt sind die Originaldateien von Helsinki-NLP auf huggingface.co, festgelegt auf diese Fassungen:
    - `opus-mt-de-en`: Commit `1a922f3b32a8e809e17a47d4b32142d8105924e5`, `pytorch_model.bin` mit SHA-256 `e743c3070f61f477cb62fe95ef2c9be2e77f3e488cb6b8030ff8a19e8295c87d`
@@ -30,6 +30,19 @@ Die Modelle wurden **bearbeitet** (siehe unten). Helsinki-NLP ist an XO Mail nic
 
 Die Prüfsummen (SHA-256) stehen in den Notizen des jeweiligen Releases.
 
+## Spracherkennung: Modelle, Urheber und Lizenzen
+
+Urheber der Modelle: **OpenAI** (Whisper). Umwandlung in das ggml-Format: Projekt [whisper.cpp](https://github.com/ggml-org/whisper.cpp). Lizenz von beidem: MIT ([Text](LICENSE-whisper.txt)).
+
+| Datei | Originalmodell | Größe |
+|---|---|---|
+| `ggml-large-v3-turbo-q5_0.bin` | [openai/whisper-large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo) | 574 MB |
+| `ggml-small-q8_0.bin` | [openai/whisper-small](https://huggingface.co/openai/whisper-small) | 264 MB |
+
+Die Dateien sind **unverändert** aus [ggerganov/whisper.cpp](https://huggingface.co/ggerganov/whisper.cpp) übernommen, Commit `5359861c739e955e79d9a303bcbc70fb988958b1`. OpenAI und das Projekt whisper.cpp sind an XO Mail nicht beteiligt.
+
 ## English summary
 
 German ↔ English translation models for the XO Mail email client. Original models by Helsinki-NLP (University of Helsinki), converted from PyTorch to ONNX and quantized to 8 bit. `opus-mt-de-en` is licensed under Apache-2.0, `opus-mt-en-de` under CC-BY-4.0.
+
+The release `whisper-v1.0.0` contains two Whisper speech recognition models by OpenAI in ggml format, copied unchanged from the whisper.cpp project (both MIT).
