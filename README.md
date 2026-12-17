@@ -1,6 +1,6 @@
 # Sprachpakete für XO Mail
 
-Sprachmodelle für das E-Mail-Programm XO Mail: Übersetzung Deutsch ↔ Englisch (Release `v1.0.0`), Deutsch ↔ Französisch und Deutsch ↔ Spanisch (Release `v1.1.0`) und Spracherkennung zum Diktieren (Release `whisper-v1.0.0`). Gerechnet wird vollständig auf dem eigenen Gerät; es werden weder E-Mail-Inhalte noch Tonaufnahmen übertragen.
+Sprachmodelle für das E-Mail-Programm XO Mail: Übersetzung Deutsch ↔ Englisch, Deutsch ↔ Französisch und Deutsch ↔ Spanisch (aktuell Release `v1.2.0`; `v1.0.0` und `v1.1.0` bleiben für ältere Programmversionen) und Spracherkennung zum Diktieren (Release `whisper-v1.0.0`). Gerechnet wird vollständig auf dem eigenen Gerät; es werden weder E-Mail-Inhalte noch Tonaufnahmen übertragen.
 
 XO Mail lädt ein Paket auf Wunsch des Nutzers aus dem [Release](https://github.com/WP-Konzept/xo-mail-sprachpakete/releases) dieses Repositorys und übernimmt es nur, wenn die SHA-256-Prüfsumme stimmt.
 
@@ -36,6 +36,8 @@ Die Modelle wurden **bearbeitet** (siehe unten). Helsinki-NLP ist an XO Mail nic
 
 `encoder_model_quantized.onnx`, `decoder_model_merged_quantized.onnx`, `source.spm`, `vocab.json`, `config.json`, dazu `LICENSE.txt` und `NAMENSNENNUNG.txt`.
 
+Seit `v1.2.0` liegt in jedem Paket auch `floskeln.json`: eine von WP-Konzept erstellte Liste fester Geschäftsfloskeln (Anreden, Grußformeln, Preis-, Zahlungs- und Terminangaben) in vier Sprachen. XO Mail ersetzt diese Wendungen fest, bevor das Modell übersetzt. Die Liste ist kein Teil der Modelle; diese sind gegenüber `v1.0.0` und `v1.1.0` unverändert.
+
 Die Prüfsummen (SHA-256) stehen in den Notizen des jeweiligen Releases.
 
 ## Spracherkennung: Modelle, Urheber und Lizenzen
@@ -51,6 +53,6 @@ Die Dateien sind **unverändert** aus [ggerganov/whisper.cpp](https://huggingfac
 
 ## English summary
 
-German ↔ English, German ↔ French and German ↔ Spanish translation models for the XO Mail email client. Original models by Helsinki-NLP (University of Helsinki), converted from PyTorch to ONNX and quantized to 8 bit. `opus-mt-en-de` is licensed under CC-BY-4.0, all other translation models under Apache-2.0.
+German ↔ English, German ↔ French and German ↔ Spanish translation models for the XO Mail email client. Original models by Helsinki-NLP (University of Helsinki), converted from PyTorch to ONNX and quantized to 8 bit. `opus-mt-en-de` is licensed under CC-BY-4.0, all other translation models under Apache-2.0. Since `v1.2.0` each package also contains `floskeln.json`, a phrase list by WP-Konzept for fixed business phrases; the models themselves are unchanged.
 
 The release `whisper-v1.0.0` contains two Whisper speech recognition models by OpenAI in ggml format, copied unchanged from the whisper.cpp project (both MIT).
